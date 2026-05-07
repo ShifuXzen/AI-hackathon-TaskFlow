@@ -1,0 +1,3 @@
+Placeholder voor de AI-chat waarin het technische plan is gereviewd.
+
+Bewaar hier feedback op haalbaarheid, ontbrekende stappen, betere alternatieven en mogelijke bugs.

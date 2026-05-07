@@ -1,0 +1,3 @@
+Placeholder voor de AI-chat waarin het technische plan voor TaskFlow is gemaakt.
+
+Bewaar hier de prompt en het antwoord van de AI die het eerste plan heeft opgesteld.

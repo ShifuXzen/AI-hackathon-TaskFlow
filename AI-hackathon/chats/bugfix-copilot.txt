@@ -1,0 +1,9 @@
+Placeholder voor de AI-chat waarin bugs of verbeteringen tijdens het bouwen zijn besproken.
+
+Bewaar hier prompts, suggesties en fixes die tijdens het testen zijn gebruikt.
+
+Extra feature prompts verwerkt:
+- Statistics panel
+- Print/export view
+- Drag to reorder
+- Recurring weekly tasks

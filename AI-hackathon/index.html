@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="app-header">
+            <div>
+                <p class="eyebrow">Student homework tracker</p>
+                <h1>TaskFlow</h1>
+                <p class="subtitle">Houd opdrachten, vakken en deadlines overzichtelijk bij.</p>
+            </div>
+            <button id="printButton" class="secondary-button app-action" type="button">Print taken</button>
+        </header>
+
+        <section class="stats-grid" aria-label="Taak statistieken">
+            <article class="stat-card">
+                <span class="stat-label">Totaal</span>
+                <strong id="totalTasks">0</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Openstaand</span>
+                <strong id="openTasks">0</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Afgerond</span>
+                <strong id="doneTasks">0</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Verlopen</span>
+                <strong id="overdueTasks">0</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Deze week afgerond</span>
+                <strong id="completedThisWeek">0</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Drukste vak</span>
+                <strong id="busiestSubject">-</strong>
+            </article>
+            <article class="stat-card stat-card-wide">
+                <span class="stat-label">Gem. afrondmarge</span>
+                <strong id="averageCompletionGap">-</strong>
+            </article>
+        </section>
+
+        <section class="layout-grid">
+            <form id="taskForm" class="task-form" autocomplete="off">
+                <div class="section-heading">
+                    <h2>Nieuwe taak</h2>
+                </div>
+
+                <label for="taskName">Taaknaam</label>
+                <input id="taskName" name="taskName" type="text" maxlength="80" placeholder="Bijv. PHP OOP opdracht" required>
+
+                <label for="taskSubject">Vak</label>
+                <input id="taskSubject" name="taskSubject" type="text" maxlength="50" placeholder="Bijv. Backend" required>
+
+                <label for="taskDeadline">Deadline</label>
+                <input id="taskDeadline" name="taskDeadline" type="date" required>
+
+                <label class="checkbox-row" for="taskRecurring">
+                    <input id="taskRecurring" name="taskRecurring" type="checkbox">
+                    <span>Wekelijks herhalen</span>
+                </label>
+
+                <button type="submit" class="primary-button">Taak toevoegen</button>
+            </form>
+
+            <section class="task-panel" aria-labelledby="tasksTitle">
+                <div class="panel-top">
+                    <div class="section-heading">
+                        <h2 id="tasksTitle">Taken</h2>
+                        <p id="taskCountLabel">Geen taken</p>
+                    </div>
+
+                    <div class="task-controls">
+                        <label class="sort-control" for="sortMode">
+                            <span>Sortering</span>
+                            <select id="sortMode">
+                                <option value="deadline">Deadline</option>
+                                <option value="manual">Handmatig</option>
+                            </select>
+                        </label>
+
+                        <div class="filter-group" aria-label="Taken filteren">
+                            <button type="button" class="filter-button active" data-filter="all">Alle</button>
+                            <button type="button" class="filter-button" data-filter="open">Open</button>
+                            <button type="button" class="filter-button" data-filter="done">Afgerond</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="emptyState" class="empty-state">
+                    <h3>Nog geen taken</h3>
+                    <p>Voeg je eerste opdracht toe om je planning te starten.</p>
+                </div>
+
+                <div id="taskList" class="task-list" aria-live="polite"></div>
+            </section>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
